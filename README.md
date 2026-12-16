@@ -1,8 +1,8 @@
 # DSH Chat Image Lightbox 🖼
 
-> **功能描述**：把对话里的图片展开成正文内的缩略图网格（3/4/5 列可选），多张图一眼看清，不再折叠成一个图标，并可一键隐藏。点开灯箱可滚轮或按钮放大、拖动平移、左右切换、下载原图。适配 DSH 内核 0.2.2-rc.1。
+> **功能描述**：把对话里的图片展开成正文内的缩略图网格（3/4/5 列可选），多张图一眼看清，不再折叠成一个图标，并可一键隐藏。点开灯箱可滚轮或按钮放大、拖动平移、左右切换、下载原图，再一键复制路径（或直接复制/保存文件）。灯箱里还有「⊞ 全部图片」缩略图墙——把本会话（包括已被页面卸载的历史）所有图按时间顺序排成一页缩略图，点任意一张直接打开或跳转，不影响正文里原有的缩略图功能；「⌖ 定位」把任意一张图直接定位回对话里真正的位置并居中显示（第 N 轮·第 M 张，不再落到轮次开头或需要自己往下翻）；「☷」按时间顺序翻看本会话全部图片。另带截图套件：输入框旁相机按钮可框选 DSH 界面区域或整窗截图，支持箭头/矩形/画笔/序号标注与连续截图（追加不替换）直接进输入框。本地老图 TIFF/HEIC 自动转码显示，网图被防盗链拦截时自动转存本地显示。适配最新 DSH 内核 0.3.0-rc.2。
 >
-> **English**: Shows chat images as a thumbnail grid inside the message body instead of one collapsed icon, so several pictures are readable at a glance, with 3, 4 or 5 column layouts and a hide-images switch. Clicking a thumbnail opens a lightbox that zooms by wheel or buttons, drags to pan, pages between images and downloads the original. Adapts DSH kernel 0.2.2-rc.1.
+> **English**: Shows chat images as a thumbnail grid inside the message body instead of one collapsed icon, so several pictures are readable at a glance, with 3, 4 or 5 column layouts and a hide-images switch. Clicking a thumbnail opens a lightbox that zooms by wheel or buttons, drags to pan, pages between images, downloads the original and copies its absolute path. Inside the lightbox a "⊞ All images" wall lists every image of the session (including history already unmounted) in time order — click any tile to open or jump, without touching the in-body column grid; "⌖" takes any image straight back to its true position in the conversation and centers it (turn N · image M, not the start of the turn); "☷" pages through every image of the session in time order. It also ships a screenshot suite: a camera button by the composer captures a selected DSH region or the whole window, with arrow / rectangle / pen / number annotations and continuous capture (appends, never replaces) straight into the composer. Lossless TIFF/HEIC transcoding and automatic local fallback for hotlink-protected remote images. Adapts to the latest DSH kernel 0.3.0-rc.2.
 
 
 > ### 🛡 v1.8.9 — 工具行折叠 ≠ 已发送：铁律升级为「必须复述 + 计数自检」 / Collapsed tool row ≠ delivered
@@ -48,19 +48,26 @@
 dsh plugin --profile desktop add dsh-chat-image-lightbox
 ```
 
-> **当前版本 / Current version**：`1.8.9`
-> **适用内核 / Requires**：本包声明 `engines.dsh: ">=0.1.7-0 <0.3.0"` 与 `peerDependencies["@deepseek-ai/dsh"]: ">=0.1.7-0 <0.3.0"`（带世代上界，因为 peer 是运行时门禁，不匹配会被宿主直接禁用）；本版实测验证于 **DSH NEXT 2.0.19-next**，客户端组件 `@deepseek-ai/dsh-client-ui-tool` 实测 `0.2.1-rc.2`。
-> This package declares `engines.dsh: ">=0.1.7-0 <0.3.0"` and `peerDependencies["@deepseek-ai/dsh"]: ">=0.1.7-0 <0.3.0"` (bounded by generation, because peers are a runtime gate: a mismatch makes the host disable the plugin outright); this release was verified end to end on **DSH NEXT 2.0.19-next**, with `@deepseek-ai/dsh-client-ui-tool` measured at `0.2.1-rc.2`.
+> **当前版本 / Current version**：`1.11.42`
+> **适用内核 / Requires**：本包声明 `engines.dsh: ">=0.1.7-0 <0.3.0"` 与 `peerDependencies["@deepseek-ai/dsh"]: ">=0.1.7-0 <0.3.0"`（带世代上界，因为 peer 是运行时门禁，不匹配会被宿主直接禁用）；本版实测验证于 **DSH 桌面端 0.3.0-rc.2**（DeepSeek Harness 0.3.0-rc.2）。
+> This package declares `engines.dsh: ">=0.1.7-0 <0.3.0"` and `peerDependencies["@deepseek-ai/dsh"]: ">=0.1.7-0 <0.3.0"` (bounded by generation, because peers are a runtime gate: a mismatch makes the host disable the plugin outright); this release was verified end to end on **DSH desktop 0.3.0-rc.2** (DeepSeek Harness 0.3.0-rc.2).
 
-> ⚠️ **升级到 1.7.3 前请注意 / Before upgrading to 1.7.3**
-> 1.7.2 起 **移除了「跳图」功能**（该功能在多次迭代中不够稳定，已整体删除，界面上不再出现 ⌖ 按钮）。
-> Since 1.7.2 the **jump-to-image feature was removed** — it proved unreliable across iterations and has been deleted outright; no ⌖ button appears anymore.
+> 📌 **⌖ 定位（1.11.12 起回归 / restored since 1.11.12）**
+> 1.7.2 曾移除不稳定的「跳图」；1.11 起以全新实现回归：灯箱「☷ 全会话图库 / ⊞ 全部图片」里点任意图的 ⌖，会关闭灯箱、自动跳到该图所属轮次并加载，再按「路径精确 → 文件名+序号 → 序号兜底」定位到**这一张**并居中高亮，同时提示「已定位到第 N 轮·第 M 张」。正文里已渲染的图直接点 ⌖ 即就地命中、立刻居中。
+> Removal in 1.7.2, restored in 1.11: "⌖" now closes the lightbox, opens the owning turn, locates **that image** by exact path → filename+index → index fallback, centers and highlights it, and reports "turn N · image M". For an already rendered image it centers in place instantly.
 
 ## 效果预览 · Screenshots
 
+### 最新效果演示 GIF · Latest demo GIF
+
+![最新效果演示 GIF](docs/images/lightbox-demo.gif)
+
+> 🎬 本 GIF（854×480，约 2 分 22 秒，25 MB）为 1.11.42 的实际效果录屏：灯箱放大/缩放/翻页、⌖ 定位到图上并居中、⊞ 全部图片缩略图墙、☷ 全会话翻看、截图套件等。市场展示第一图即用这张。
+> 🎬 This GIF (854×480, ~2m22s, 25 MB) is the actual 1.11.42 recording: lightbox zoom/paging, "⌖" locate-and-center, "⊞" thumbnail wall of all session images, "☷" session pager, screenshot suite. It is the first market screenshot.
+
 ### 效果视频 · Demo video
 
-> 📌 **适配版本 / Compatible version**：适配最新 DSH 内核 **0.2.2-rc.1**（`dsh` 引擎声明 `>=0.1.7-0 <0.3.0`）。/ Adapts the latest DSH kernel **0.2.2-rc.1** (engine range `>=0.1.7-0 <0.3.0`).
+> 📌 **适配版本 / Compatible version**：适配最新 DSH 内核 **0.3.0-rc.2**（`dsh` 引擎声明 `>=0.1.7-0 <0.3.0`）。/ Adapts the latest DSH kernel **0.3.0-rc.2** (engine range `>=0.1.7-0 <0.3.0`).
 
 https://github.com/loyalchiiina/dsh-chat-image-lightbox/blob/main/docs/images/lightbox-demo.mp4
 
@@ -417,7 +424,7 @@ This section is for "plugin just installed, everything looks fine, but when the 
 
 ### Requirements
 
-- **DSH kernel** — the package declares `engines.dsh: ">=0.1.7-0 <0.3.0"` (and the same range in `peerDependencies`). The upper bound is deliberate: `peerDependencies` is a **runtime gate** — the host checks it before importing the plugin and silently disables the row on mismatch, so an open-ended range would let a future breaking generation install "successfully" and then fail quietly. This release was verified end to end on **DSH NEXT 2.0.19-next** (kernel `@deepseek-ai/dsh` `0.2.1-rc.2`). The client half relies on `@deepseek-ai/dsh-client-ui-tool` being injectable (measured `0.2.1-rc.2`).
+- **DSH kernel** — the package declares `engines.dsh: ">=0.1.7-0 <0.3.0"` (and the same range in `peerDependencies`). The upper bound is deliberate: `peerDependencies` is a **runtime gate** — the host checks it before importing the plugin and silently disables the row on mismatch, so an open-ended range would let a future breaking generation install "successfully" and then fail quietly. This release was verified end to end on **DSH desktop 0.3.0-rc.2** (kernel `@deepseek-ai/dsh` `0.3.0-rc.2`). The client half relies on `@deepseek-ai/dsh-client-ui-tool` being injectable (measured `0.3.0-rc.2`).
 - Host must expose the `webServer` service (standard in DSH Desktop).
 - Node.js ≥ 22
 - `sharp` `^0.35.3` (declared as a dependency; it is what performs the lossless TIFF/HEIC transcoding). The range follows the DSH kernel's own `^0.35.3` — an exact pin here would put two different sharp builds into one process and break image sending (see Troubleshooting).
@@ -661,7 +668,7 @@ pnpm add dsh-chat-image-lightbox@latest
 
 ### 环境要求
 
-- **DSH 内核** —— 本包声明 `engines.dsh: ">=0.1.7-0 <0.3.0"`（`peerDependencies` 同区间）。上界是刻意的：`peerDependencies` 是**运行时门禁**——宿主在 import 插件**之前**校验，不匹配就直接禁用该行且模块永不导入，所以开区间上界会让将来某个破坏性世代「装上看似正常、然后静默失效」。本版实测验证于 **DSH NEXT 2.0.19-next**（内核 `@deepseek-ai/dsh` `0.2.1-rc.2`）。浏览器端依赖 `@deepseek-ai/dsh-client-ui-tool` 可被注入（实测 `0.2.1-rc.2`）。
+- **DSH 内核** —— 本包声明 `engines.dsh: ">=0.1.7-0 <0.3.0"`（`peerDependencies` 同区间）。上界是刻意的：`peerDependencies` 是**运行时门禁**——宿主在 import 插件**之前**校验，不匹配就直接禁用该行且模块永不导入，所以开区间上界会让将来某个破坏性世代「装上看似正常、然后静默失效」。本版实测验证于 **DSH 桌面端 0.3.0-rc.2**（内核 `@deepseek-ai/dsh` `0.3.0-rc.2`）。浏览器端依赖 `@deepseek-ai/dsh-client-ui-tool` 可被注入（实测 `0.3.0-rc.2`）。
 - 宿主需提供 `webServer` 服务（DSH 桌面端标准配置）。
 - Node.js ≥ 22
 - `sharp` `^0.35.3`（已声明为依赖，TIFF/HEIC 的无损转码由它完成）。采用区间跟随 DSH 内核自身的 `^0.35.3`——若在此精确锁版，会让两个不同 sharp 版本共存于同一进程，导致**发图失败**（见「图片显示常见问题排查」）。

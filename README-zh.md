@@ -10,7 +10,11 @@
 
 ### 效果视频 · Demo video
 
-> 📌 **适配版本**：适配最新 DSH 内核 **0.2.2-rc.1**（`dsh` 引擎声明 `>=0.1.7-0 <0.3.0`）。
+> 📌 **适配版本**：适配最新 DSH 内核 **0.3.0-rc.2**（`dsh` 引擎声明 `>=0.1.7-0 <0.3.0`）。
+
+![最新效果演示 GIF](docs/images/lightbox-demo.gif)
+
+https://github.com/loyalchiiina/dsh-chat-image-lightbox/blob/main/docs/images/lightbox-demo.gif
 
 https://github.com/loyalchiiina/dsh-chat-image-lightbox/blob/main/docs/images/lightbox-demo.mp4
 
